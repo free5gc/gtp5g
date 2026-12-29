@@ -255,7 +255,7 @@ static int gtp1u_udp_encap_recv(struct gtp5g_dev *gtp, struct sk_buff *skb)
 {
     unsigned int hdrlen = sizeof(struct udphdr) + sizeof(struct gtpv1_hdr);
     struct gtpv1_hdr *gtpv1;
-    struct pdr *pdr;
+    struct pdr *pdr = NULL;
     unsigned int pull_len = hdrlen;
     u8 gtp_type;
     u32 teid;
